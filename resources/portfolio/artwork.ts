@@ -29,6 +29,10 @@ import ukkokoli from "@/public/images/ukko-koli.jpg";
 import i_ja_r from "@/public/images/i-ja-r.jpeg";
 import soittaja from "@/public/images/soittaja.jpg";
 import waugh from "@/public/images/waugh-meri.jpg";
+import halloveeni from "@/public/images/halloveeni.jpg";
+import pikkumyy from "@/public/images/pikku-myy.jpg";
+import lomakoli from "@/public/images/loma-koli.jpg";
+import winterfell from "@/public/images/winterfell.jpg";
 
 const artwork: Artwork[] = [
   {
@@ -97,16 +101,6 @@ const artwork: Artwork[] = [
     category: "painting",
   },
   {
-    id: "red_skyrim",
-    img: red_skyrim,
-    category: "painting",
-  },
-  {
-    id: "female_1",
-    img: female_1,
-    category: "painting",
-  },
-  {
     id: "ukkokoli",
     img: ukkokoli,
     category: "painting",
@@ -122,6 +116,16 @@ const artwork: Artwork[] = [
     category: "painting",
   },
   {
+    id: "lomakoli",
+    img: lomakoli,
+    category: "painting",
+  },
+  {
+    id: "winterfell",
+    img: winterfell,
+    category: "painting",
+  },
+  {
     id: "snowscape",
     img: snowscape,
     category: "painting",
@@ -129,6 +133,16 @@ const artwork: Artwork[] = [
   {
     id: "waugh",
     img: waugh,
+    category: "painting",
+  },
+  {
+    id: "halloveeni",
+    img: halloveeni,
+    category: "painting",
+  },
+  {
+    id: "pikkumyy",
+    img: pikkumyy,
     category: "painting",
   },
   {

@@ -56,14 +56,6 @@ const artwork: CypressArtwork[] = [
     category: "painting",
   },
   {
-    id: "red_skyrim",
-    category: "painting",
-  },
-  {
-    id: "female_1",
-    category: "painting",
-  },
-  {
     id: "ukkokoli",
     category: "painting",
   },
@@ -76,11 +68,27 @@ const artwork: CypressArtwork[] = [
     category: "painting",
   },
   {
+    id: "lomakoli",
+    category: "painting",
+  },
+  {
+    id: "winterfell",
+    category: "painting",
+  },
+  {
     id: "snowscape",
     category: "painting",
   },
   {
     id: "waugh",
+    category: "painting",
+  },
+  {
+    id: "halloveeni",
+    category: "painting",
+  },
+  {
+    id: "pikkumyy",
     category: "painting",
   },
   {
