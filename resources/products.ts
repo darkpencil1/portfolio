@@ -7,6 +7,8 @@ import shadowheart from "@/public/images/shadowheart.jpg";
 import ukkokoli from "@/public/images/ukko-koli.jpg";
 import ukko_koli_side from "@/public/images/ukko-koli-sivu.jpeg";
 import ukkokoli_hanged from "@/public/images/ukko-koli-ripustettu.jpeg";
+import winterfell from "@/public/images/winterfell.jpg";
+import winterfell_promo from "@/public/images/winterfell-promo.jpg";
 
 const products: IProduct[] = [
   {
@@ -97,7 +99,7 @@ const products: IProduct[] = [
     imageUrl: ukkokoli,
     preview: ukkokoli,
     images: [ukkokoli, ukkokoli_hanged, ukko_koli_side],
-    price: [{ price: 500 }],
+    price: [{ price: 300 }],
     size: {
       en: "40x50 cm",
       fi: "40x50 cm",
@@ -115,6 +117,47 @@ const products: IProduct[] = [
       fi: "Öljy kankaalle",
     },
     orientation: Orientation.PORTRAIT,
+  },
+  {
+    id: 4,
+    name: {
+      en: "Winterfell",
+      fi: "Winterfell",
+    },
+    productType: ProductType.PAINTING,
+    primer: {
+      en: "The House Stark castle from Game of Thrones",
+      fi: "Starkien linna Game of Thronesista",
+    },
+    description: {
+      en: "The castle is located in the North of Westeros and is the ancestral home of House Stark. On the left you can see the Godswood with the red weirwood. The castle is surrounded by a large wall and has several towers, including the main keep where the Stark family resides.",
+      fi: "Linna sijaitsee Westerosin pohjoisosassa ja on Starkien suvun kotipaikka. Vasemmalla näkyy Godswood, jossa on punainen weirwood-puu. Linnaa ympäröi suuri muuri ja siinä on useita torneja, mukaan lukien päälinna, jossa Starkin perhe asuu.",
+    },
+    snapshot: {
+      en: "The House Stark castle from Game of Thrones.",
+      fi: "Starkien linna Game of Thronesista.",
+    },
+    imageUrl: winterfell,
+    preview: winterfell,
+    images: [winterfell, winterfell_promo],
+    price: [{ price: 100 }],
+    size: {
+      en: "27x45 cm",
+      fi: "27x45 cm",
+    },
+    delivery: {
+      en: "Pickup from Helsinki or postal within Finland",
+      fi: "Nouto Helsingistä tai postitus Suomen sisällä",
+    },
+    canvas: {
+      en: "Hardboard",
+      fi: "Kovalevy",
+    },
+    material: {
+      en: "Oil",
+      fi: "Öljyvärit",
+    },
+    orientation: Orientation.LANDSCAPE,
   },
 ];
 
