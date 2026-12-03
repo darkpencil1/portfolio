@@ -58,10 +58,13 @@
 }
 
 .product__title {
-  width: auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   margin: 0 auto var(--spacing-2);
   margin-bottom: 0;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .product__cta {
@@ -138,7 +141,7 @@
   }
   .product__title {
     font-size: 1.25rem;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .product__text {
