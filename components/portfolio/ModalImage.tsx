@@ -12,6 +12,7 @@ type ModalImageProps = {
 export default function ModalImage({ currentImage, index }: ModalImageProps) {
   return (
     <motion.div
+      className={styles.imageFrame}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -25,7 +26,6 @@ export default function ModalImage({ currentImage, index }: ModalImageProps) {
         width={currentImage.width}
         height={currentImage.height}
         alt={`Image ${index + 1}`}
-        layout="responsive"
         data-cy={`modal-image-${index + 1}`}
       />
     </motion.div>

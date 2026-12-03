@@ -35,19 +35,19 @@ const GalleryModal: React.FC<ModalProps> = ({
       <div className={styles.modalContent}>
         {/* Image */}
         <ModalImage currentImage={currentImage} index={currentIndex} />
+      </div>
 
-        <div className={styles.modalButton__container}>
-          {/* Navigation Arrows */}
-          <div className={styles.modalArrow__container}>
-            {images.length > 1 && (
-              <>
-                <ModalNavArrow direction={"left"} onClick={handlePrevious} />
-                <ModalNavArrow direction={"right"} onClick={handleNext} />
-              </>
-            )}
-          </div>
-          <ModalCloseButton onClose={onClose} />
+      <div className={styles.modalControlsRow}>
+        {/* Navigation Arrows */}
+        <div className={styles.modalArrow__container}>
+          {images.length > 1 && (
+            <>
+              <ModalNavArrow direction={"left"} onClick={handlePrevious} />
+              <ModalNavArrow direction={"right"} onClick={handleNext} />
+            </>
+          )}
         </div>
+        <ModalCloseButton onClose={onClose} />
       </div>
     </div>
   );
