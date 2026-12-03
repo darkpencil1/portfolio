@@ -17,15 +17,13 @@
   align-self: center;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem 1rem;
+  padding: 0.25rem clamp(0.25rem, 2vw, 0.75rem);
   background-color: var(--color-white);
   border-radius: var(--br-full);
   border: 2px solid var(--color-primary);
-  /* allow the container to size to its content and wrap on small screens */
-  /* size to content by default; language-specific classes below set exact widths */
-  width: auto;
- 
-  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  gap: clamp(4px, 2vw, 12px);
   flex-wrap: nowrap;
   overflow-x: visible;
 }
@@ -41,27 +39,16 @@
   align-items: center;
   justify-content: center;
   min-width: 0; /* allow shrinking */
-  flex: 0 0 auto; /* keep items their natural size */
+  flex: 0 1 auto;
+  max-width: 100%;
 }
 
-.filterBtn > p { white-space: nowrap; }
-
-/* Allow text to wrap within each filter item if needed to prevent overflow */
 .filterBtn > p {
-  white-space: normal;
+  font-size: clamp(0.625rem, 3.75vw, 1rem);
+  max-width: 100%;
+  white-space: nowrap;
   text-align: center;
-  overflow-wrap: anywhere;
-}
-
-/* Language-specific container widths (approximate) */
-.filterEn {
-  width: 300px;
- 
-}
-
-.filterFi {
-  width: 400px;
-  
+  overflow-wrap: normal;
 }
 
 .imageGrid {

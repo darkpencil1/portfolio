@@ -80,9 +80,7 @@ const Gallery: React.FC = () => {
       </motion.div>
 
       {/* Filter Section */}
-      <div
-        className={`${styles.filterContainer} ${lang === "fi" ? styles.filterFi : styles.filterEn}`}
-      >
+      <div className={styles.filterContainer}>
         {topics.map((topic) => {
           const topicKey = topic as keyof typeof translations["en"]["artwork"]["topics"];
           return (
