@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import styles from "./GalleryModal.module.css";
 import { StaticImageData } from "next/image";
+import { AnimatePresence } from "framer-motion";
 import ModalImage from "./ModalImage";
 import ModalNavArrow from "./ModalNavArrow";
 import { ModalCloseButton } from "./ModalCloseButton";
@@ -20,13 +21,16 @@ const GalleryModal: React.FC<ModalProps> = ({
 }) => {
   const currentImage = images[currentIndex];
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [navigationDirection, setNavigationDirection] = React.useState(0);
 
   const handlePrevious = () => {
+    setNavigationDirection(-1);
     const newIndex = (currentIndex - 1 + images.length) % images.length;
     onNavigate(newIndex);
   };
 
   const handleNext = () => {
+    setNavigationDirection(1);
     const newIndex = (currentIndex + 1) % images.length;
     onNavigate(newIndex);
   };
@@ -45,9 +49,11 @@ const GalleryModal: React.FC<ModalProps> = ({
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
+        setNavigationDirection(-1);
         onNavigate((currentIndex - 1 + images.length) % images.length);
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
+        setNavigationDirection(1);
         onNavigate((currentIndex + 1) % images.length);
       }
     };
@@ -102,7 +108,14 @@ const GalleryModal: React.FC<ModalProps> = ({
         onTouchEnd={handleTouchEnd}
       >
         {/* Image */}
-        <ModalImage currentImage={currentImage} index={currentIndex} />
+        <AnimatePresence initial={false} custom={navigationDirection}>
+          <ModalImage
+            key={currentImage.src}
+            currentImage={currentImage}
+            index={currentIndex}
+            direction={navigationDirection}
+          />
+        </AnimatePresence>
       </div>
 
       <div className={styles.modalControlsRow}>

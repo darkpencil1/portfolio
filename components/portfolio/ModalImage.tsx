@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import { StaticImageData } from "next/image";
 import Image from "next/image";
 import styles from "./ModalImage.module.css";
@@ -10,28 +10,40 @@ import React, { useState } from "react";
 type ModalImageProps = {
   currentImage: StaticImageData;
   index: number;
+  direction: number;
 };
-export default function ModalImage({ currentImage, index }: ModalImageProps) {
-  return (
-    <LoadedModalImage
-      key={currentImage.src}
-      currentImage={currentImage}
-      index={index}
-    />
-  );
-}
 
-function LoadedModalImage({ currentImage, index }: ModalImageProps) {
+const imageVariants: Variants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? "100%" : direction < 0 ? "-100%" : 0,
+    opacity: direction === 0 ? 0 : 1,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: 0.35, ease: "easeInOut" },
+  },
+  exit: (direction: number) => ({
+    x: direction > 0 ? "-100%" : "100%",
+    transition: { duration: 0.35, ease: "easeInOut" },
+  }),
+};
+
+export default function ModalImage({
+  currentImage,
+  index,
+  direction,
+}: ModalImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <motion.div
       className={styles.imageFrame}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      key={`Image ${index + 1}`}
+      custom={direction}
+      variants={imageVariants}
+      initial="enter"
+      animate="center"
+      exit="exit"
       data-cy="modal-image"
     >
       <span
