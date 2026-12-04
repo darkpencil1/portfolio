@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import styles from "./GalleryModal.module.css";
 import { StaticImageData } from "next/image";
 import ModalImage from "./ModalImage";
@@ -19,6 +19,7 @@ const GalleryModal: React.FC<ModalProps> = ({
   onNavigate,
 }) => {
   const currentImage = images[currentIndex];
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const handlePrevious = () => {
     const newIndex = (currentIndex - 1 + images.length) % images.length;
@@ -30,9 +31,51 @@ const GalleryModal: React.FC<ModalProps> = ({
     onNavigate(newIndex);
   };
 
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 1) {
+      touchStart.current = null;
+      return;
+    }
+
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+
+    if (!start || event.touches.length !== 0) {
+      return;
+    }
+
+    const end = event.changedTouches.item(0);
+    if (!end) {
+      return;
+    }
+
+    const deltaX = end.clientX - start.x;
+    const deltaY = end.clientY - start.y;
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
+    }
+
+    if (deltaX > 0) {
+      handlePrevious();
+    } else {
+      handleNext();
+    }
+  };
+
   return (
     <div className={styles.modalBackdrop} data-cy="modal">
-      <div className={styles.modalContent}>
+      <div
+        className={styles.modalContent}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         {/* Image */}
         <ModalImage currentImage={currentImage} index={currentIndex} />
       </div>
