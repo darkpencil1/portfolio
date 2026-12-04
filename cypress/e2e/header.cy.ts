@@ -85,6 +85,32 @@ describe("Header Component", () => {
   });
 
   context("Responsive behavior", () => {
+    it("keeps the title and hamburger aligned at iPhone 15 width", () => {
+      cy.viewport(393, 852);
+
+      cy.get("header h3").should("be.visible");
+      cy.getDataCy("nav__toggleImg").should("be.visible");
+
+      cy.getDataCy("nav__logo").then(($logo) => {
+        cy.get("header h3").then(($title) => {
+          expect($title[0].getBoundingClientRect().left).to.be.at.least(
+            $logo[0].getBoundingClientRect().right
+          );
+        });
+      });
+
+      cy.get("header > div:first-child").then(($container) => {
+        const containerRect = $container[0].getBoundingClientRect();
+        const containerCenter = containerRect.top + containerRect.height / 2;
+
+        cy.getDataCy("nav__toggleImg").then(($toggle) => {
+          const toggleRect = $toggle[0].getBoundingClientRect();
+          const toggleCenter = toggleRect.top + toggleRect.height / 2;
+          expect(toggleCenter).to.be.closeTo(containerCenter, 1);
+        });
+      });
+    });
+
     it("should adapt to mobile view when the screen width is smaller", () => {
       // Resize the window to mobile size
       cy.viewport(480, 800);

@@ -161,6 +161,8 @@
   }
 
   .nav__toggle {
+    display: flex;
+    align-items: center;
     cursor: pointer;
     margin-right: 20px;
   }
@@ -200,7 +202,7 @@
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 450px) {
   .header__iconContainer {
     width: 100%;
     min-height: 74px;
@@ -217,9 +219,7 @@
   }
 
   .nav__toggle {
-    display: flex;
     flex: 0 0 auto;
-    align-items: center;
   }
 
   .title {
