@@ -81,6 +81,8 @@ const Gallery: React.FC = () => {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
               whileHover={{ scale: 1.05 }}
+              data-artwork-id={artwork.id}
+              data-category={artwork.category}
               onClick={() => handleImageClick(index)}
             >
               <Image

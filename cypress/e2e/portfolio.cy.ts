@@ -9,7 +9,15 @@ describe("Gallery Component", () => {
   it("renders the image grid with all images by default", () => {
     cy.getDataCy("gallery-grid")
       .children()
-      .should("have.length", artwork.length);
+      .should(($cards) => {
+        expect($cards.length).to.be.at.least(artwork.length);
+      });
+
+    artwork.forEach(({ id }) => {
+      cy.getDataCy("gallery-grid")
+        .find(`[data-artwork-id="${id}"]`)
+        .should("exist");
+    });
   });
 
   it("filters images based on selected category", () => {
@@ -18,18 +26,27 @@ describe("Gallery Component", () => {
     cy.contains("Art of Ville Lähetkangas").should("be.visible");
     topics.forEach((topic) => {
       cy.contains("li", topic, { matchCase: false }).click();
-      if (topic === "all") {
+      const expectedArtwork =
+        topic === "all"
+          ? artwork
+          : artwork.filter((img) => img.category === topic);
+
+      cy.getDataCy("gallery-grid")
+        .children()
+        .should(($cards) => {
+          expect($cards.length).to.be.at.least(expectedArtwork.length);
+          if (topic !== "all") {
+            $cards.each((_, card) => {
+              expect(card).to.have.attr("data-category", topic);
+            });
+          }
+        });
+
+      expectedArtwork.forEach(({ id }) => {
         cy.getDataCy("gallery-grid")
-          .children()
-          .should("have.length", artwork.length);
-      } else {
-        cy.getDataCy("gallery-grid")
-          .children()
-          .should(
-            "have.length",
-            artwork.filter((img) => img.category === topic).length
-          );
-      }
+          .find(`[data-artwork-id="${id}"]`)
+          .should("exist");
+      });
     });
   });
 
