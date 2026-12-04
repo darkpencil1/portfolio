@@ -64,6 +64,9 @@
 .nav__logo {
   width: 60px;
   max-width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
   cursor: pointer;
 }
 
@@ -136,6 +139,16 @@
   height: 30px;
   width: auto;
 }
+
+.nav__toggle {
+  display: none;
+}
+
+.desktopLang {
+  display: flex;
+  align-items: center;
+}
+
 .header__iconContainer {
   /* let this container size to its content instead of forcing full width */
   width: auto;
@@ -156,6 +169,10 @@
     overflow: hidden;
   }
 
+  .header__iconContainer {
+    height: 90px;
+  }
+
   .nav__logo {
     align-self: start;
   }
@@ -165,6 +182,11 @@
     align-items: center;
     cursor: pointer;
     margin-right: 20px;
+  }
+
+  .desktopLink,
+  .desktopLang {
+    display: none;
   }
 
   .nav {

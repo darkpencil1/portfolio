@@ -11,6 +11,36 @@ import { translations } from "@/resources/i18n";
 
 type ExtendedCategory = ArtCategory | "all";
 const topics: ExtendedCategory[] = ["all", "painting", "digital", "drawing"];
+
+const GalleryImage: React.FC<{
+  artwork: Artwork;
+  isPriority: boolean;
+}> = ({ artwork, isPriority }) => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <>
+      <span
+        className={`${styles.imagePlaceholder} ${isLoaded ? styles.imagePlaceholderHidden : ""}`}
+        style={{
+          backgroundImage: artwork.img.blurDataURL
+            ? `url("${artwork.img.blurDataURL}")`
+            : undefined,
+        }}
+        aria-hidden="true"
+      />
+      <Image
+        src={artwork.img}
+        alt={`Image ${artwork.id}`}
+        className={`${styles.image} ${isLoaded ? styles.imageLoaded : ""}`}
+        loading={isPriority ? "eager" : "lazy"}
+        fetchPriority={isPriority ? "high" : "auto"}
+        onLoad={() => setIsLoaded(true)}
+      />
+    </>
+  );
+};
+
 const Gallery: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -66,7 +96,7 @@ const Gallery: React.FC = () => {
       <motion.div
         className={styles.imageGrid}
         layout
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         data-cy="gallery-grid"
@@ -77,7 +107,7 @@ const Gallery: React.FC = () => {
               key={artwork.id}
               className={styles.imageCard}
               layout
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.8 }}
               whileHover={{ scale: 1.05 }}
@@ -85,11 +115,7 @@ const Gallery: React.FC = () => {
               data-category={artwork.category}
               onClick={() => handleImageClick(index)}
             >
-              <Image
-                src={artwork.img}
-                alt={`Image ${artwork.id}`}
-                className={styles.image}
-              />
+              <GalleryImage artwork={artwork} isPriority={index === 0} />
             </motion.div>
           ))}
         </AnimatePresence>

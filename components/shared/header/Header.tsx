@@ -123,6 +123,7 @@ const Header: React.FC = () => {
               alt="toggle"
               className={styles.nav__toggleImg}
               data-cy="nav__toggleImg"
+              loading="eager"
             />
           </motion.div>
         )}
@@ -162,7 +163,7 @@ const Header: React.FC = () => {
                 exit="exit"
                 variants={navVariant}
                 transition={{ delay: navItems.length * 0.1, duration: 0.2 }}
-                className={styles.header__langButton}
+                className={styles.desktopLang}
                 data-cy="desktopLangToggle"
               >
                 <button
