@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import styles from "./GalleryModal.module.css";
 import { StaticImageData } from "next/image";
 import ModalImage from "./ModalImage";
@@ -30,6 +30,31 @@ const GalleryModal: React.FC<ModalProps> = ({
     const newIndex = (currentIndex + 1) % images.length;
     onNavigate(newIndex);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (images.length < 2) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onNavigate((currentIndex - 1 + images.length) % images.length);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onNavigate((currentIndex + 1) % images.length);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [currentIndex, images.length, onClose, onNavigate]);
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
     if (event.touches.length !== 1) {
