@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import styles from "./Button.module.css";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 export type ButtonSize = "sm" | "md" | "lg" | "xl";
 export type ButtonType = "primary" | "secondary" | "white" | "disabled" | "wip";
@@ -25,6 +25,12 @@ const Button: React.FC<ButtonProps> = ({
   disabled,
   dataCy,
 }) => {
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
+
   const btnClassName = `${className} ${styles.button} ${
     styles[`button--${btnType}`]
   } ${styles[`button--${size}`]}`;
@@ -37,6 +43,7 @@ const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       disabled={disabled}
       data-cy={dataCy}
+      data-hydrated={isHydrated}
     >
       {children}
     </motion.button>

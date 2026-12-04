@@ -7,7 +7,6 @@
   flex-direction: column;
   justify-content: start;
   align-items: center;
-  min-height: 90vh;
 }
 
 .story__container {
@@ -35,6 +34,7 @@
   .page {
     margin: 0 3rem;
     align-items: center;
+    min-height: 90vh;
   }
   .story__container {
     max-width: 90vw;

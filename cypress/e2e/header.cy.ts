@@ -72,6 +72,16 @@ describe("Header Component", () => {
       // Assert that the URL changes to the 'Contact' page
       cy.url().should("include", "/contact");
     });
+
+    it("should reset scroll position after navigating to another page", () => {
+      cy.scrollTo("bottom");
+      cy.window().its("scrollY").should("be.gt", 0);
+
+      cy.contains("About").click();
+
+      cy.url().should("include", "/about");
+      cy.window().its("scrollY").should("eq", 0);
+    });
   });
 
   context("Responsive behavior", () => {

@@ -5,6 +5,17 @@
   padding-right: 20px;
   display: flex;
   flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: var(--color-white);
+  border-bottom: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary);
+  border-radius: var(--br-large);
+  position: sticky;
+  top: 20px;
+  z-index: 1000;
+}
 
 .header__langButton {
   /* larger icon-only flag button; border removed per request */
@@ -49,18 +60,6 @@
   width: 32px;
   height: 22px;
 }
-  align-items: center;
-  /* allow nav to wrap below the title on narrow widths to avoid horizontal overflow */
-  flex-wrap: wrap;
-  background-color: var(--color-white);
-  border-bottom: 2px solid var(--color-primary);
-  border-right: 2px solid var(--color-primary);
-  box-shadow: 0 0 10px var(--color-primary);
-  border-radius: var(--br-large);
-  position: sticky;
-  top: 20px;
-  z-index: 1000;
-}
 
 .nav__logo {
   width: 60px;
@@ -81,7 +80,7 @@
   gap: 20px;
 }
 .title {
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-xtra-light);
   font-size: var(--fs-xl);
   margin: 0;
   /* allow multi-line titles and break long words if needed */
@@ -201,8 +200,29 @@
   }
 }
 
-@media (max-width: 470px) {
+@media (max-width: 375px) {
+  .header__iconContainer {
+    width: 100%;
+    min-height: 74px;
+    flex-wrap: nowrap;
+  }
+
+  .header__title {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+
+  .nav__logo {
+    flex: 0 0 60px;
+  }
+
+  .nav__toggle {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+  }
+
   .title {
-    font-size: var(--fs-md);
+    font-size: 1.2rem;
   }
 }

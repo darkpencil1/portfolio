@@ -10,7 +10,7 @@ import finFlag from "@/public/icons/fin.png";
 import ukFlag from "@/public/icons/uk.png";
 import Link from "next/link";
 import styles from "./Header.module.css";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "../../../context/LanguageProvider";
 import { translations } from "../../../resources/i18n";
@@ -72,11 +72,16 @@ const useMobile = (): boolean => {
 
 const Header: React.FC = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const isMobile = useMobile();
   const { lang, toggleLang } = useLanguage();
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <motion.header

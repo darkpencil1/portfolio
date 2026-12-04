@@ -19,7 +19,7 @@ html {
 body {
   font-family: var(--font-family-primary);
   color: var(--color-primary);
-  background-image: url("/website-bg-large.jpg");
+  /* background-image: url("/website-bg-large.jpg"); */
   background-repeat: repeat-y;
   background-size: 100% auto;
   margin: 0;
@@ -27,11 +27,13 @@ body {
 
 h1 {
   font-family: var(--font-family-title);
+  font-weight: var( --fw-xtra-light);
   font-size: var(--fs-xxl);
 }
 
 h2 {
   font-family: var(--font-family-title);
+  font-weight: var(--fw-bold);
   font-size: var(--fs-xl);
 }
 

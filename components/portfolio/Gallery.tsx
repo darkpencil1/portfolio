@@ -15,7 +15,12 @@ const Gallery: React.FC = () => {
   const [filter, setFilter] = useState<string>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHydrated, setIsHydrated] = useState(false);
   const { lang } = useLanguage();
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   //Prevent site scrolling when modal is open
   useEffect(() => {
@@ -44,10 +49,19 @@ const Gallery: React.FC = () => {
     setIsModalOpen(true);
   };
 
+  const handleFilterClick = (topic: ExtendedCategory) => {
+    setFilter(topic);
+    window.scrollTo(0, 0);
+  };
+
   const handleCloseModal = () => setIsModalOpen(false);
 
   return (
-    <div className={styles.gallery} data-cy="gallery">
+    <div
+      className={styles.gallery}
+      data-cy="gallery"
+      data-hydrated={isHydrated}
+    >
       {/* Image Grid */}
       <motion.div
         className={styles.imageGrid}
@@ -85,7 +99,7 @@ const Gallery: React.FC = () => {
           const topicKey = topic as keyof typeof translations["en"]["artwork"]["topics"];
           return (
             <li className={styles.filterBtn} key={topic}>
-              <p onClick={() => setFilter(topic)}>
+              <p onClick={() => handleFilterClick(topic)}>
                 {translations[lang].artwork.topics[topicKey]}
               </p>
             </li>

@@ -4,7 +4,7 @@
 
   margin: 0;
   padding: 0;
-  background-color: var(--color-white);
+  background-color: var(--color-white-muted);
   display: flex;
   flex-direction: column;
   justify-content: center;

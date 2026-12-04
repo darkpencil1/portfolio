@@ -5,14 +5,15 @@
   height: 250px;
   position: relative;
   overflow: hidden;
-  background-image: url("/website-banner-lg.jpg");
+  /* background-image: url("/website-banner-lg.jpg"); */
+  background-color: var(--color-gray-light);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  justify-content: start;
-  border-radius: var(--br-large);
-  border-right: 5px solid var(--color-primary-shadow);
-  border-bottom: 5px solid var(--color-primary-shadow);
+  justify-content: center;
+  /*border-radius: var(--br-large);*/
+  /*border-right: 5px solid var(--color-primary-shadow);*/
+  border-bottom: 5px solid var(--color-primary);
 }
 
 .banner__textContainer {
@@ -20,10 +21,10 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  color: var(--color-secondary) !important;
-  text-shadow: var(--text-shadow-base);
-  margin-left: var(--spacing-5);
-  margin-right: auto;
+  color: var(--color-primary) !important;
+  /* text-shadow: var(--text-shadow-base);*/
+  /* margin-left: var(--spacing-5);
+  margin-right: auto;*/
   z-index: 2;
 }
 
@@ -49,6 +50,10 @@
 }
 
 @media (max-width: 550px) {
+  .shopBanner {
+    height: auto;
+  }
+
   .banner {
     min-width: 350px;
   }

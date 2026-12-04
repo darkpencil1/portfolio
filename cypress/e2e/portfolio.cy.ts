@@ -3,6 +3,7 @@ import artwork from "../fixtures/artwork";
 describe("Gallery Component", () => {
   beforeEach(() => {
     cy.visit("/");
+    cy.getDataCy("gallery").should("have.attr", "data-hydrated", "true");
   });
 
   it("renders the image grid with all images by default", () => {
@@ -30,6 +31,15 @@ describe("Gallery Component", () => {
           );
       }
     });
+  });
+
+  it("scrolls to the top when a gallery filter is selected", () => {
+    cy.scrollTo("bottom");
+    cy.window().its("scrollY").should("be.gt", 0);
+
+    cy.contains("li", "Drawing").click();
+
+    cy.window().its("scrollY").should("eq", 0);
   });
 
   it("opens the modal when an image is clicked", () => {

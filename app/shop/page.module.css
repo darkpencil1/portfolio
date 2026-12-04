@@ -1,9 +1,8 @@
 .page {
-  margin: 0 3rem;
   min-height: 70vh;
 }
 .product__wrapper {
-  margin: var(--spacing-6) 0;
+  margin: var(--spacing-6) 3rem;
   gap: 100px;
   justify-content: center;
 }
