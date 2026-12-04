@@ -9,10 +9,10 @@ export const translations = {
     },
     langButton: "FI",
     about: {
-      title: "Hello there",
-      body: `My name is Ville Lähetkangas. I'm a portrait and character artist based in Helsinki, Finland. I originally did mainly digital art, but since then I've taken a turn into traditional painting with oils and gouache. I also share my drawings here, they are something I enjoy doing a lot. Thanks for visiting the site, feel free to drop me a message from the contact section :)`,
+      title: "Hello",
+      body: `My name is Ville Lähetkangas. I'm an artist based in Helsinki, Finland. I originally did mainly digital art, but since then I've taken a turn into traditional painting with oils and gouache. I also share my drawings here, they are something I enjoy doing a lot. I'm studying at Watts Atelier Online Program. Thanks for visiting the site, feel free to drop me a message from the contact section :)`,
       imageAlt: "Here should be my face. Why it's not here?",
-      imageDesc: "Cheers",
+      imageDesc: "Cheers!",
     },
     contact: {
       pageTitle: "Contact me",
@@ -116,7 +116,7 @@ export const translations = {
     langButton: "EN",
     about: {
       title: "Hei",
-      body: `Nimeni on Ville Lähetkangas. Olen muotokuva- ja hahmotaiteilija, joka asuu Helsingissä. Maalaan nykyään pääasiassa öljyväreillä ja jonkun verran guassilla. Sivuilla näet myös piirustuksiani ja digitaalista taidetta, mitä tein etenkin ennen. Teen tilaustöitä, joten jos olet harkinnut muotokuvaa niin ota rohkeasti yhteyttä yhteydenottolomakkeen kautta.`,
+      body: `Nimeni on Ville Lähetkangas. Olen kuvataiteilija, joka asuu Helsingissä. Maalaan nykyään pääasiassa öljyväreillä ja jonkun verran guassilla. Sivuilla näet myös piirustuksiani ja digitaalista taidetta, mitä tein etenkin ennen. Opiskelen taidetta tällä hetkellä Watts Atelierin online ohjelmassa. Teen tilaustöitä, joten jos olet harkinnut muotokuvaa niin ota rohkeasti yhteyttä yhteydenottolomakkeen kautta.`,
       imageAlt: "Tässä pitäisi olla kasvoni. Miksi se ei ole täällä?",
       imageDesc: "Terve!",
     },
