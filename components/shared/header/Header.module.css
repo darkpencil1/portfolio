@@ -108,7 +108,7 @@
 }
 
 .title {
-  font-weight: var(--fw-xtra-light);
+  font-weight: var(--fw-light);
   font-size: var(--fs-xl);
   margin: 0;
   white-space: normal;
@@ -243,6 +243,7 @@
 @media (max-width: 1060px) {
   .title {
     font-size: var(--fs-lg);
+    font-weight: var(--fw-regular);
   }
 }
 
@@ -262,7 +263,7 @@
   }
 
   .title {
-    font-size: 1.2rem;
+    font-size: 1.5rem;
   }
 }
 
