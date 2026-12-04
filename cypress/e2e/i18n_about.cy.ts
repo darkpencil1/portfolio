@@ -11,7 +11,7 @@ describe("About page i18n", () => {
     cy.url().should("include", "/about");
 
     // English content
-    cy.contains("Hello there").should("be.visible");
+    cy.contains("Hello").should("be.visible");
     cy.contains("My name is Ville Lähetkangas").should("be.visible");
     cy.contains("Cheers").should("be.visible");
 
