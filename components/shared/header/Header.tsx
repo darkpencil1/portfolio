@@ -9,7 +9,7 @@ import ukFlag from "@/public/icons/uk.png";
 import Link from "next/link";
 import styles from "./Header.module.css";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage } from "../../../context/LanguageProvider";
 import { translations } from "../../../resources/i18n";
 
@@ -72,33 +72,10 @@ const Header: React.FC = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-  const mobileMenuRef = useRef<HTMLElement>(null);
-  const menuToggleRef = useRef<HTMLDivElement>(null);
   const isMobile = useMobile();
   const { lang, toggleLang } = useLanguage();
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
-
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
-    const handleOutsidePointerDown = (event: PointerEvent) => {
-      const target = event.target;
-      if (
-        target instanceof Node &&
-        !mobileMenuRef.current?.contains(target) &&
-        !menuToggleRef.current?.contains(target)
-      ) {
-        setMenuOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handleOutsidePointerDown);
-    return () =>
-      document.removeEventListener("pointerdown", handleOutsidePointerDown);
-  }, [menuOpen]);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -131,14 +108,22 @@ const Header: React.FC = () => {
   }, [pathname]);
 
   return (
-    <motion.header
-      className={styles.header}
-      animate={{
-        height: menuOpen ? "auto" : "90px",
-        y: isHeaderVisible ? 0 : "-120%",
-      }}
-      transition={{ duration: 0.4, ease: "easeInOut" }} // Smooth height transition
-    >
+    <>
+      {menuOpen && isMobile && (
+        <div
+          className={styles.mobileMenuBackdrop}
+          data-cy="mobile-menu-backdrop"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+      <motion.header
+        className={styles.header}
+        animate={{
+          height: menuOpen ? "auto" : "90px",
+          y: isHeaderVisible ? 0 : "-120%",
+        }}
+        transition={{ duration: 0.4, ease: "easeInOut" }} // Smooth height transition
+      >
       <div className={styles.header__iconContainer}>
         <Link
           href="/"
@@ -157,7 +142,6 @@ const Header: React.FC = () => {
         {isMobile && (
           <motion.div
             className={styles.nav__toggle}
-            ref={menuToggleRef}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.1 }}
@@ -180,7 +164,6 @@ const Header: React.FC = () => {
           variants={navVariant}
           key="header-nav"
           className={styles.nav}
-          ref={mobileMenuRef}
         >
           {!isMobile ? (
             <>
@@ -309,7 +292,8 @@ const Header: React.FC = () => {
           )}
         </motion.nav>
       </AnimatePresence>
-    </motion.header>
+      </motion.header>
+    </>
   );
 };
 

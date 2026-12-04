@@ -55,6 +55,24 @@ describe("Header Component", () => {
       );
     });
 
+    it("closes the menu without activating the page underneath", () => {
+      cy.getDataCy("nav__toggleImg").click();
+
+      cy.getDataCy("gallery-grid")
+        .children()
+        .first()
+        .then(($card) => {
+          const bounds = $card[0].getBoundingClientRect();
+          cy.getDataCy("mobile-menu-backdrop").click(
+            bounds.left + bounds.width / 2,
+            bounds.top + bounds.height / 2,
+          );
+        });
+
+      cy.getDataCy("mobileLink").should("not.exist");
+      cy.getDataCy("modal").should("not.exist");
+    });
+
     it("should navigate to the correct page when a mobile link is clicked", () => {
       // Open the mobile menu
       cy.getDataCy("nav__toggleImg").click();

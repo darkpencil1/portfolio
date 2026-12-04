@@ -17,6 +17,12 @@
   z-index: 1000;
 }
 
+.mobileMenuBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
 .header__langButton {
   /* larger icon-only flag button; border removed per request */
   background: transparent;
