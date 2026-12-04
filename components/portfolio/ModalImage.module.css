@@ -9,7 +9,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   cursor: grab;
 }
 

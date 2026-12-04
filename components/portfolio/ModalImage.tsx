@@ -51,9 +51,9 @@ export default function ModalImage({
       dragElastic={0.8}
       dragMomentum={false}
       onDragEnd={(_, info) => {
-        if (info.offset.x > 100) {
+        if (info.offset.x > 150) {
           onDragNavigate(-1);
-        } else if (info.offset.x < -100) {
+        } else if (info.offset.x < -150) {
           onDragNavigate(1);
         }
       }}
