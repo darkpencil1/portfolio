@@ -1,8 +1,6 @@
 "use client";
 "use client";
-import logo from "@/public/icons/logo.png";
 import { AnimatePresence, motion, Variants } from "framer-motion";
-import Img from "@/components/base/Img";
 import Image from "next/image";
 import hamburger from "@/public/icons/hamburger.png";
 import close from "@/public/icons/x-button.png";
@@ -10,7 +8,7 @@ import finFlag from "@/public/icons/fin.png";
 import ukFlag from "@/public/icons/uk.png";
 import Link from "next/link";
 import styles from "./Header.module.css";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../../../context/LanguageProvider";
 import { translations } from "../../../resources/i18n";
@@ -71,7 +69,6 @@ const useMobile = (): boolean => {
 };
 
 const Header: React.FC = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
@@ -143,23 +140,9 @@ const Header: React.FC = () => {
       transition={{ duration: 0.4, ease: "easeInOut" }} // Smooth height transition
     >
       <div className={styles.header__iconContainer}>
-        <div className={styles.header__title}>
-          <motion.div
-            className={styles.nav__logo}
-            onClick={() => router.push("/")}
-            data-cy="nav__logo"
-          >
-            <Img
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ duration: 0.1 }}
-              src={logo.src}
-              alt="Fancy logo"
-              width="50px"
-            />
-          </motion.div>
+        <Link href="/" className={styles.header__title} data-cy="header-title">
           <h3 className={styles.title}>{translations[lang].title}</h3>
-        </div>
+        </Link>
 
         {/* Language toggle removed from left block; rendered as nav item below */}
 

@@ -61,35 +61,47 @@
   height: 22px;
 }
 
-.nav__logo {
-  width: 60px;
-  max-width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-}
-
 .header__title {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: flex-start; /* keep title left-aligned */
-  /* allow title to wrap when translations are longer */
-  flex-wrap: wrap;
-  /* allow this flex item to shrink so nav can fit */
-  flex: 1 1 auto;
+  justify-content: flex-start;
+  flex: 0 1 auto;
+  width: fit-content;
+  height: 90px;
   min-width: 0;
-  gap: 20px;
+  padding: 0 16px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--br-large) 0 0 var(--br-large);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
 }
+
+.header__title:hover,
+.header__title:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: var(--br-large);
+  transform: translateY(-1px) scale(0.98, 0.93);
+}
+
+.header__title:active {
+  transform: translateY(-1px) scale(0.94, 0.86);
+}
+
 .title {
   font-weight: var(--fw-xtra-light);
   font-size: var(--fs-xl);
   margin: 0;
-  /* allow multi-line titles and break long words if needed */
   white-space: normal;
   word-break: break-word;
   text-align: left;
+  color: inherit;
 }
 
 .nav {
@@ -150,14 +162,13 @@
 }
 
 .header__iconContainer {
-  /* let this container size to its content instead of forcing full width */
   width: auto;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  padding: 0.5rem;
-  padding-left: 1rem;
+  height: 90px;
+  padding: 0;
   flex: 0 1 auto;
   gap: 12px;
 }
@@ -170,17 +181,15 @@
   }
 
   .header__iconContainer {
+    width: 100%;
     height: 90px;
-  }
-
-  .nav__logo {
-    align-self: start;
   }
 
   .nav__toggle {
     display: flex;
     align-items: center;
     cursor: pointer;
+    margin-left: auto;
     margin-right: 20px;
   }
 
@@ -227,17 +236,12 @@
 @media (max-width: 450px) {
   .header__iconContainer {
     width: 100%;
-    min-height: 74px;
     flex-wrap: nowrap;
   }
 
   .header__title {
     flex-wrap: nowrap;
-    gap: 12px;
-  }
-
-  .nav__logo {
-    flex: 0 0 60px;
+    padding: 0 12px;
   }
 
   .nav__toggle {
@@ -246,5 +250,11 @@
 
   .title {
     font-size: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__title {
+    transition: none;
   }
 }

@@ -4,12 +4,21 @@ describe("Header Component", () => {
     cy.visit("/");
   });
 
-  it("should redirect to the homepage when the logo is clicked", () => {
-    // Click the logo
-    cy.getDataCy("nav__logo").click();
+  it("should display a home title link with the default colors", () => {
+    cy.getDataCy("header-title")
+      .should("have.attr", "href", "/")
+      .should("have.css", "background-color", "rgb(65, 84, 255)")
+      .should("have.css", "cursor", "pointer");
+    cy.get("header h3")
+      .should("be.visible")
+      .should("have.css", "color", "rgb(251, 251, 251)");
+    cy.getDataCy("nav__logo").should("not.exist");
+  });
 
-    // Assert that the user is redirected to the homepage
-    cy.url().should("eq", "http://localhost:3000/"); // Adjust the base URL if needed
+  it("should navigate home when the title is clicked", () => {
+    cy.visit("/about");
+    cy.getDataCy("header-title").click();
+    cy.url().should("eq", "http://localhost:3000/");
   });
 
   context("Mobile menu", () => {
@@ -90,14 +99,6 @@ describe("Header Component", () => {
 
       cy.get("header h3").should("be.visible");
       cy.getDataCy("nav__toggleImg").should("be.visible");
-
-      cy.getDataCy("nav__logo").then(($logo) => {
-        cy.get("header h3").then(($title) => {
-          expect($title[0].getBoundingClientRect().left).to.be.at.least(
-            $logo[0].getBoundingClientRect().right
-          );
-        });
-      });
 
       cy.get("header > div:first-child").then(($container) => {
         const containerRect = $container[0].getBoundingClientRect();
