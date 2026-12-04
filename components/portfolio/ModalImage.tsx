@@ -11,6 +11,7 @@ type ModalImageProps = {
   currentImage: StaticImageData;
   index: number;
   direction: number;
+  onDragNavigate: (direction: -1 | 1) => void;
 };
 
 const imageVariants: Variants = {
@@ -33,6 +34,7 @@ export default function ModalImage({
   currentImage,
   index,
   direction,
+  onDragNavigate,
 }: ModalImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -44,6 +46,17 @@ export default function ModalImage({
       initial="enter"
       animate="center"
       exit="exit"
+      drag="x"
+      dragConstraints={{ left: 0, right: 0 }}
+      dragElastic={0.8}
+      dragMomentum={false}
+      onDragEnd={(_, info) => {
+        if (info.offset.x > 100) {
+          onDragNavigate(-1);
+        } else if (info.offset.x < -100) {
+          onDragNavigate(1);
+        }
+      }}
       data-cy="modal-image"
     >
       <span

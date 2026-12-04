@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "./GalleryModal.module.css";
 import { StaticImageData } from "next/image";
 import { AnimatePresence } from "framer-motion";
@@ -20,8 +20,7 @@ const GalleryModal: React.FC<ModalProps> = ({
   onNavigate,
 }) => {
   const currentImage = images[currentIndex];
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
-  const [navigationDirection, setNavigationDirection] = React.useState(0);
+  const [navigationDirection, setNavigationDirection] = useState(0);
 
   const handlePrevious = () => {
     setNavigationDirection(-1);
@@ -62,38 +61,8 @@ const GalleryModal: React.FC<ModalProps> = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [currentIndex, images.length, onClose, onNavigate]);
 
-  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
-    if (event.touches.length !== 1) {
-      touchStart.current = null;
-      return;
-    }
-
-    touchStart.current = {
-      x: event.touches[0].clientX,
-      y: event.touches[0].clientY,
-    };
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    touchStart.current = null;
-
-    if (!start || event.touches.length !== 0) {
-      return;
-    }
-
-    const end = event.changedTouches.item(0);
-    if (!end) {
-      return;
-    }
-
-    const deltaX = end.clientX - start.x;
-    const deltaY = end.clientY - start.y;
-    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY)) {
-      return;
-    }
-
-    if (deltaX > 0) {
+  const handleDragNavigation = (direction: -1 | 1) => {
+    if (direction < 0) {
       handlePrevious();
     } else {
       handleNext();
@@ -102,11 +71,7 @@ const GalleryModal: React.FC<ModalProps> = ({
 
   return (
     <div className={styles.modalBackdrop} data-cy="modal">
-      <div
-        className={styles.modalContent}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
+      <div className={styles.modalContent}>
         {/* Image */}
         <AnimatePresence initial={false} custom={navigationDirection}>
           <ModalImage
@@ -114,6 +79,7 @@ const GalleryModal: React.FC<ModalProps> = ({
             currentImage={currentImage}
             index={currentIndex}
             direction={navigationDirection}
+            onDragNavigate={handleDragNavigation}
           />
         </AnimatePresence>
       </div>
