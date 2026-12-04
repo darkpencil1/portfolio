@@ -74,10 +74,37 @@ const Header: React.FC = () => {
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const isMobile = useMobile();
   const { lang, toggleLang } = useLanguage();
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (menuOpen || currentScrollY <= 80) {
+        setIsHeaderVisible(true);
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY > lastScrollY + 5) {
+        setIsHeaderVisible(false);
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY < lastScrollY - 5) {
+        setIsHeaderVisible(true);
+        lastScrollY = currentScrollY;
+      }
+    };
+
+    if (menuOpen) {
+      setIsHeaderVisible(true);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [menuOpen]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -86,7 +113,10 @@ const Header: React.FC = () => {
   return (
     <motion.header
       className={styles.header}
-      animate={{ height: menuOpen ? "auto" : "90px" }} // Adjust height dynamically
+      animate={{
+        height: menuOpen ? "auto" : "90px",
+        y: isHeaderVisible ? 0 : "-120%",
+      }}
       transition={{ duration: 0.4, ease: "easeInOut" }} // Smooth height transition
     >
       <div className={styles.header__iconContainer}>
