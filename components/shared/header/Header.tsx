@@ -140,7 +140,15 @@ const Header: React.FC = () => {
       transition={{ duration: 0.4, ease: "easeInOut" }} // Smooth height transition
     >
       <div className={styles.header__iconContainer}>
-        <Link href="/" className={styles.header__title} data-cy="header-title">
+        <Link
+          href="/"
+          className={
+            menuOpen
+              ? `${styles.header__title} ${styles.header__titleOpen}`
+              : styles.header__title
+          }
+          data-cy="header-title"
+        >
           <h3 className={styles.title}>{translations[lang].title}</h3>
         </Link>
 

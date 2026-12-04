@@ -63,12 +63,56 @@ describe("Gallery Component", () => {
     cy.getDataCy("gallery-grid").children().first().click();
     cy.getDataCy("modal").should("be.visible");
     cy.getDataCy("modal-image").should("be.visible");
+    cy.getDataCy("modal-image").should("have.css", "cursor", "default");
   });
 
   it("closes the modal when close button is clicked", () => {
     cy.getDataCy("gallery-grid").children().first().click();
     cy.getDataCy("modal").should("be.visible");
     cy.getDataCy("modal-close").click();
+    cy.getDataCy("modal").should("not.exist");
+  });
+
+  it("closes the modal on backdrop clicks but not image or control clicks", () => {
+    cy.getDataCy("gallery-grid").children().first().click();
+
+    cy.getDataCy("modal-image-1").click();
+    cy.getDataCy("modal").should("exist");
+
+    cy.getDataCy("modal-controls").click(5, 5);
+    cy.getDataCy("modal").should("exist");
+
+    cy.getDataCy("modal").click(5, 5);
+    cy.getDataCy("modal").should("not.exist");
+  });
+
+  it("closes when clicking in the empty area around a contained image", () => {
+    cy.getDataCy("gallery-grid").children().first().click();
+
+    cy.getDataCy("modal-image-1").should(($image) => {
+      expect(($image[0] as HTMLImageElement).naturalWidth).to.be.gt(0);
+    });
+    cy.getDataCy("modal-image-1").then(($image) => {
+      const image = $image[0] as HTMLImageElement;
+      const bounds = image.getBoundingClientRect();
+      const scale = Math.min(
+        bounds.width / image.naturalWidth,
+        bounds.height / image.naturalHeight,
+      );
+      const renderedWidth = image.naturalWidth * scale;
+      const renderedHeight = image.naturalHeight * scale;
+      const x =
+        renderedWidth < bounds.width
+          ? bounds.left + 2
+          : bounds.left + bounds.width / 2;
+      const y =
+        renderedHeight < bounds.height
+          ? bounds.top + 2
+          : bounds.top + bounds.height / 2;
+
+      cy.getDataCy("modal").click(x, y);
+    });
+
     cy.getDataCy("modal").should("not.exist");
   });
 

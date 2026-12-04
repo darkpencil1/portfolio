@@ -38,11 +38,21 @@ describe("Header Component", () => {
 
       // Check that the menu opens (check for the first mobile link, for example)
       cy.getDataCy("mobileLink").first().should("be.visible");
+      cy.getDataCy("header-title").should(
+        "have.css",
+        "border-bottom-left-radius",
+        "0px",
+      );
 
       // Click to close the menu
       cy.getDataCy("nav__toggleImg").click();
 
       cy.getDataCy("mobileLink").should("have.length", 0);
+      cy.getDataCy("header-title").should(
+        "not.have.css",
+        "border-bottom-left-radius",
+        "0px",
+      );
     });
 
     it("should navigate to the correct page when a mobile link is clicked", () => {

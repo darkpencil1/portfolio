@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./GalleryModal.module.css";
 import { StaticImageData } from "next/image";
 import { AnimatePresence } from "framer-motion";
@@ -21,6 +21,8 @@ const GalleryModal: React.FC<ModalProps> = ({
 }) => {
   const currentImage = images[currentIndex];
   const [navigationDirection, setNavigationDirection] = useState(0);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
+  const pointerHasMoved = useRef(false);
 
   const handlePrevious = () => {
     setNavigationDirection(-1);
@@ -69,8 +71,83 @@ const GalleryModal: React.FC<ModalProps> = ({
     }
   };
 
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerStart.current = { x: event.clientX, y: event.clientY };
+    pointerHasMoved.current = false;
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = pointerStart.current;
+    if (
+      start &&
+      Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10
+    ) {
+      pointerHasMoved.current = true;
+    }
+  };
+
+  const handleModalClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (pointerHasMoved.current) {
+      pointerHasMoved.current = false;
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof Element)) {
+      return;
+    }
+
+    if (target.closest('[data-cy="modal-controls"]')) {
+      return;
+    }
+
+    const image = target.closest<HTMLImageElement>(
+      'img[data-cy^="modal-image-"]',
+    );
+    if (image) {
+      const bounds = image.getBoundingClientRect();
+      const imageWidth = image.naturalWidth || image.width;
+      const imageHeight = image.naturalHeight || image.height;
+
+      if (imageWidth > 0 && imageHeight > 0) {
+        const scale = Math.min(
+          bounds.width / imageWidth,
+          bounds.height / imageHeight,
+        );
+        const renderedWidth = imageWidth * scale;
+        const renderedHeight = imageHeight * scale;
+        const imageLeft = bounds.left + (bounds.width - renderedWidth) / 2;
+        const imageTop = bounds.top + (bounds.height - renderedHeight) / 2;
+
+        if (
+          event.clientX >= imageLeft &&
+          event.clientX <= imageLeft + renderedWidth &&
+          event.clientY >= imageTop &&
+          event.clientY <= imageTop + renderedHeight
+        ) {
+          return;
+        }
+      }
+    }
+
+    onClose();
+  };
+
   return (
-    <div className={styles.modalBackdrop} data-cy="modal">
+    <div
+      className={styles.modalBackdrop}
+      data-cy="modal"
+      onClick={handleModalClick}
+      onPointerDownCapture={handlePointerDown}
+      onPointerMoveCapture={handlePointerMove}
+      onPointerUpCapture={() => {
+        pointerStart.current = null;
+      }}
+      onPointerCancelCapture={() => {
+        pointerStart.current = null;
+        pointerHasMoved.current = false;
+      }}
+    >
       <div className={styles.modalContent}>
         {/* Image */}
         <AnimatePresence initial={false} custom={navigationDirection}>
@@ -84,7 +161,10 @@ const GalleryModal: React.FC<ModalProps> = ({
         </AnimatePresence>
       </div>
 
-      <div className={styles.modalControlsRow}>
+      <div
+        className={styles.modalControlsRow}
+        data-cy="modal-controls"
+      >
         {/* Navigation Arrows */}
         <div className={styles.modalArrow__container}>
           {images.length > 1 && (

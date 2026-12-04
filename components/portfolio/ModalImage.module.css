@@ -10,11 +10,7 @@
   min-height: 0;
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
-  cursor: grab;
-}
-
-.imageFrame:active {
-  cursor: grabbing;
+  cursor: default;
 }
 
 .modalImage {

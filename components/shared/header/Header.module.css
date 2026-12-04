@@ -79,6 +79,7 @@
   transition:
     background-color 0.18s ease,
     color 0.18s ease,
+    border-radius 0.18s ease,
     transform 0.18s ease;
 }
 
@@ -92,6 +93,12 @@
 
 .header__title:active {
   transform: translateY(-1px) scale(0.94, 0.86);
+}
+
+.header__titleOpen,
+.header__titleOpen:hover,
+.header__titleOpen:focus-visible {
+  border-bottom-left-radius: 0;
 }
 
 .title {

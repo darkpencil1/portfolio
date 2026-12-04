@@ -127,6 +127,33 @@
   .productItem {
     width: 90%;
     max-width: 90%;
+    height: 320px;
+  }
+}
+
+@media (max-width: 850px) {
+  .productItem {
+    height: 520px;
+  }
+
+  .product__imgContainer {
+    height: 220px;
+    max-height: none;
+    flex: 0 0 220px !important;
+  }
+
+  .product__img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product__textContainer {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .product__title {
+    margin-top: var(--spacing-1);
   }
 }
 
