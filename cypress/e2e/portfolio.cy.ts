@@ -183,40 +183,11 @@ describe("Gallery Component", () => {
     });
   });
 
-  it("limits vertical image movement to the available margins", () => {
-    cy.getDataCy("gallery-grid")
-      .children()
-      .then(($cards) => {
-        const landscapeCard = $cards.toArray().find((card) => {
-          const image = card.querySelector("img");
-          return (
-            image !== null &&
-            Number(image.getAttribute("width")) >
-              Number(image.getAttribute("height"))
-          );
-        });
-        expect(landscapeCard).to.exist;
-        cy.wrap(landscapeCard).click();
-      });
+  it("keeps the image vertically fixed while dragging", () => {
+    cy.getDataCy("gallery-grid").children().first().click();
 
-    cy.getDataCy("modal-image")
-      .find("img")
-      .should(($image) => {
-        expect(($image[0] as HTMLImageElement).naturalWidth).to.be.gt(0);
-      });
     cy.getDataCy("modal-image").then(($frame) => {
       const frame = $frame[0];
-      const image = frame.querySelector("img") as HTMLImageElement | null;
-      if (!image) {
-        throw new Error("Modal image element was not found");
-      }
-      const frameBounds = frame.getBoundingClientRect();
-      const renderedHeight = Math.min(
-        frameBounds.height,
-        (frameBounds.width * image.naturalHeight) / image.naturalWidth,
-      );
-      const verticalMargin = (frameBounds.height - renderedHeight) / 2;
-      const maxDrag = Math.min(12, verticalMargin);
       const sendPointer = (type: string, clientY: number) => {
         frame.dispatchEvent(
           new PointerEvent(type, {
@@ -231,19 +202,9 @@ describe("Gallery Component", () => {
 
       cy.then(() => sendPointer("pointerdown", 100));
       cy.then(() => sendPointer("pointermove", 130));
-      cy.getDataCy("modal-image")
-        .find("img")
-        .should(($image) => {
-          const verticalOffset = new DOMMatrix(
-            getComputedStyle($image[0]).transform,
-          ).m42;
-          expect(verticalOffset).to.be.closeTo(maxDrag, 1);
-          const contentTop = frameBounds.top + verticalMargin + verticalOffset;
-          expect(contentTop).to.be.at.least(frameBounds.top - 1);
-          expect(contentTop + renderedHeight).to.be.at.most(
-            frameBounds.bottom + 1,
-          );
-        });
+      cy.getDataCy("modal-image-1")
+        .should("have.css", "transform")
+        .and("match", /^matrix\(1, 0, 0, 1, 0, 0\)$/);
       cy.then(() => sendPointer("pointerup", 130));
     });
   });
@@ -278,9 +239,16 @@ describe("Gallery Component", () => {
         .should("have.css", "transform")
         .and("match", /^matrix\(2, 0, 0, 2,/);
 
+      cy.then(() => sendPointer("pointerup", 1, 100, 100));
+      cy.then(() => sendPointer("pointermove", 2, 300, 130));
+      cy.getDataCy("modal-image-1")
+        .should(($image) => {
+          expect(
+            new DOMMatrix(getComputedStyle($image[0]).transform).m42,
+          ).to.equal(0);
+        });
       cy.then(() => {
-        sendPointer("pointerup", 1, 100, 100);
-        sendPointer("pointerup", 2, 300, 100);
+        sendPointer("pointerup", 2, 300, 130);
         sendPointer("pointerdown", 1, 200, 200);
         sendPointer("pointerup", 1, 200, 200);
         sendPointer("pointerdown", 1, 200, 200);

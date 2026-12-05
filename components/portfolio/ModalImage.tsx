@@ -57,7 +57,6 @@ export default function ModalImage({
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState<ImageOffset>({ x: 0, y: 0 });
   const [swipeOffsetX, setSwipeOffsetX] = useState(0);
-  const [swipeOffsetY, setSwipeOffsetY] = useState(0);
   const [isPointerActive, setIsPointerActive] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, Point>());
@@ -65,23 +64,6 @@ export default function ModalImage({
   const scaleRef = useRef(1);
   const offsetRef = useRef<ImageOffset>({ x: 0, y: 0 });
   const lastTap = useRef<Tap | null>(null);
-
-  const getVerticalOffsetLimit = (targetScale: number) => {
-    const frame = frameRef.current;
-    const image = frame?.querySelector("img");
-    if (!frame || !image?.naturalWidth || !image.naturalHeight) {
-      return 0;
-    }
-
-    const fitScale = Math.min(
-      frame.clientWidth / image.naturalWidth,
-      frame.clientHeight / image.naturalHeight,
-    );
-    const renderedHeight = image.naturalHeight * fitScale * targetScale;
-    return targetScale > 1
-      ? Math.max(0, (renderedHeight - frame.clientHeight) / 2)
-      : Math.max(0, (frame.clientHeight - renderedHeight) / 2);
-  };
 
   const updateTransform = (nextScale: number, nextOffset: ImageOffset) => {
     const boundedScale = Math.min(MAX_ZOOM, Math.max(1, nextScale));
@@ -91,14 +73,14 @@ export default function ModalImage({
       const frame = frameRef.current;
       if (frame) {
         const maxX = (frame.clientWidth * (boundedScale - 1)) / 2;
-        const maxY = getVerticalOffsetLimit(boundedScale);
         nextOffset = {
           x: Math.max(-maxX, Math.min(maxX, nextOffset.x)),
-          y: Math.max(-maxY, Math.min(maxY, nextOffset.y)),
+          y: 0,
         };
       }
     }
 
+    nextOffset = { ...nextOffset, y: 0 };
     scaleRef.current = boundedScale;
     offsetRef.current = nextOffset;
     setScale(boundedScale);
@@ -127,7 +109,6 @@ export default function ModalImage({
       };
     } else if (pointers.current.size === 2) {
       setSwipeOffsetX(0);
-      setSwipeOffsetY(0);
       lastTap.current = null;
       const [first, second] = Array.from(pointers.current.values());
       const center = {
@@ -178,7 +159,7 @@ export default function ModalImage({
         activeGesture.startScale * (distance / activeGesture.startDistance),
         {
           x: activeGesture.startOffset.x + center.x - activeGesture.startCenter.x,
-          y: activeGesture.startOffset.y + center.y - activeGesture.startCenter.y,
+          y: 0,
         },
       );
       activeGesture.moved = true;
@@ -190,14 +171,10 @@ export default function ModalImage({
     if (scaleRef.current > 1) {
       updateTransform(activeGesture.startScale, {
         x: activeGesture.startOffset.x + deltaX,
-        y: activeGesture.startOffset.y + deltaY,
+        y: 0,
       });
     } else if (!activeGesture.pinched) {
       setSwipeOffsetX(deltaX);
-      const maxVerticalDrag = Math.min(12, getVerticalOffsetLimit(1));
-      setSwipeOffsetY(
-        Math.max(-maxVerticalDrag, Math.min(maxVerticalDrag, deltaY)),
-      );
     }
     if (Math.hypot(deltaX, deltaY) > 10) {
       activeGesture.moved = true;
@@ -215,7 +192,6 @@ export default function ModalImage({
     if (pointers.current.size === 1) {
       const remainingPoint = Array.from(pointers.current.values())[0];
       setSwipeOffsetX(0);
-      setSwipeOffsetY(0);
       gesture.current = {
         start: remainingPoint,
         startScale: scaleRef.current,
@@ -251,7 +227,6 @@ export default function ModalImage({
         ) {
           updateTransform(1, { x: 0, y: 0 });
           setSwipeOffsetX(0);
-          setSwipeOffsetY(0);
           lastTap.current = null;
         } else {
           lastTap.current = {
@@ -272,7 +247,6 @@ export default function ModalImage({
         onDragNavigate(deltaX > 0 ? -1 : 1);
       } else {
         setSwipeOffsetX(0);
-        setSwipeOffsetY(0);
       }
     }
 
@@ -281,7 +255,6 @@ export default function ModalImage({
       setIsPointerActive(false);
       if (cancelled) {
         setSwipeOffsetX(0);
-        setSwipeOffsetY(0);
         lastTap.current = null;
       }
     }
@@ -314,7 +287,7 @@ export default function ModalImage({
       <Image
         className={`${styles.modalImage} ${isLoaded ? styles.modalImageLoaded : ""} ${isPointerActive ? styles.modalImageDragging : ""}`}
         style={{
-          transform: `translate3d(${offset.x + swipeOffsetX}px, ${offset.y + swipeOffsetY}px, 0) scale(${scale})`,
+          transform: `translate3d(${offset.x + swipeOffsetX}px, 0, 0) scale(${scale})`,
         }}
         src={currentImage}
         width={currentImage.width}
