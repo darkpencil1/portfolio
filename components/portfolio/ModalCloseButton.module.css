@@ -3,11 +3,11 @@
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  width: 56px;
-  height: 56px;
+  width: 68px;
+  height: 68px;
 }
 
 .closeButton img {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
 }

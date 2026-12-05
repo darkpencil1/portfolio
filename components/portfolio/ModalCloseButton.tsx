@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import React from "react";
 import Image from "next/image";
-import close from "@/public/icons/x-button.png";
+import close from "@/public/icons/header-menu-close.svg";
 import styles from "./ModalCloseButton.module.css";
 
 type ModalCloseButtonProps = {

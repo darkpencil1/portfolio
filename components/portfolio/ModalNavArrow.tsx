@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
-import arrow from "@/public/icons/nav__arrow.png";
-import styles from "./ModalNavArrow.module.css"; // Import styles for the arrow
+import arrow from "@/public/icons/modal-arrow.svg";
+import styles from "./ModalNavArrow.module.css";
 
 type NavigationArrowProps = {
   direction: "left" | "right"; // To specify the direction of the arrow
@@ -13,9 +13,11 @@ export default function ModalNavArrow({
   onClick,
 }: NavigationArrowProps) {
   return (
-    <motion.div
+    <motion.button
+      type="button"
       className={styles.arrowContainer}
       onClick={onClick}
+      aria-label={direction === "left" ? "Previous image" : "Next image"}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       whileHover={{ scale: 1.1 }}
@@ -25,13 +27,13 @@ export default function ModalNavArrow({
     >
       <Image
         src={arrow}
-        alt={`${direction} arrow`}
+        alt=""
         className={
           direction === "left"
             ? `${styles.leftArrow} ${styles.arrow}`
             : `${styles.rightArrow} ${styles.arrow}`
         }
       />
-    </motion.div>
+    </motion.button>
   );
 }

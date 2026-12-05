@@ -2,7 +2,16 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: pointer;
+}
+
+.arrowContainer:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 50%;
 }
 
 .arrow {

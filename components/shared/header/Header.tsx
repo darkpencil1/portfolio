@@ -2,8 +2,8 @@
 "use client";
 import { AnimatePresence, motion, Variants } from "framer-motion";
 import Image from "next/image";
-import hamburger from "@/public/icons/hamburger.png";
-import close from "@/public/icons/x-button.png";
+import hamburger from "@/public/icons/header-menu.svg";
+import close from "@/public/icons/header-menu-close.svg";
 import finFlag from "@/public/icons/fin.png";
 import ukFlag from "@/public/icons/uk.png";
 import Link from "next/link";
@@ -140,21 +140,28 @@ const Header: React.FC = () => {
         {/* Language toggle removed from left block; rendered as nav item below */}
 
         {isMobile && (
-          <motion.div
+          <motion.button
+            type="button"
             className={styles.nav__toggle}
+            onClick={toggleMenu}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.95 }}
             transition={{ duration: 0.1 }}
+            data-cy="nav__toggleImg"
           >
             <Image
               src={menuOpen ? close : hamburger}
-              onClick={toggleMenu}
-              alt="toggle"
-              className={styles.nav__toggleImg}
-              data-cy="nav__toggleImg"
+              alt=""
+              className={
+                menuOpen
+                  ? `${styles.nav__toggleImg} ${styles.nav__toggleImgOpen}`
+                  : styles.nav__toggleImg
+              }
               loading="eager"
             />
-          </motion.div>
+          </motion.button>
         )}
       </div>
       <AnimatePresence>

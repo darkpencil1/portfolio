@@ -165,8 +165,21 @@
   width: auto;
 }
 
+.nav__toggleImgOpen {
+  height: 40px;
+}
+
 .nav__toggle {
   display: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.nav__toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 .desktopLang {
