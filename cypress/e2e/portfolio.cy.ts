@@ -123,19 +123,29 @@ describe("Gallery Component", () => {
     cy.get("body").should("not.have.class", "no-scroll");
   });
 
-  it("navigates between images in the modal", () => {
+  it("shows swipe guidance on tablet and navigation arrows on desktop", () => {
+    cy.viewport(768, 1024);
     cy.getDataCy("gallery-grid").children().first().click();
-    cy.getDataCy("modal-image")
-      .find("img")
-      .should("have.attr", "data-cy", `modal-image-1`);
-    cy.getDataCy("modal-next").click();
-    cy.getDataCy("modal-image")
-      .find("img")
-      .should("have.attr", "data-cy", `modal-image-2`);
-    cy.getDataCy("modal-prev").click();
-    cy.getDataCy("modal-image")
-      .find("img")
-      .should("have.attr", "data-cy", `modal-image-1`);
+    cy.getDataCy("modal-controls")
+      .should("contain.text", "Swipe to navigate")
+      .and("have.css", "height", "76px");
+    cy.contains("Swipe to navigate").should("be.visible");
+    cy.getDataCy("modal-prev").should("not.be.visible");
+    cy.getDataCy("modal-next").should("not.be.visible");
+    cy.getDataCy("modal-controls").then(($controls) => {
+      const controlsRight = $controls[0].getBoundingClientRect().right;
+      cy.getDataCy("modal-close").then(($close) => {
+        const closeRight = $close[0].getBoundingClientRect().right;
+        expect(controlsRight - closeRight).to.be.closeTo(12, 1);
+      });
+    });
+
+    cy.viewport(1280, 720);
+    cy.contains("Swipe to navigate").should("not.be.visible");
+    cy.getDataCy("modal-next").should("be.visible").click();
+    cy.getDataCy("modal-image-2").should("exist");
+    cy.getDataCy("modal-prev").should("be.visible").click();
+    cy.getDataCy("modal-image-1").should("exist");
   });
 
   it("tracks the image while swiping to navigate", () => {

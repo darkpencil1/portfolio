@@ -20,12 +20,5 @@
 }
 
 .leftArrow {
-  transform: rotate(180deg); /* Rotate left arrow image */
-}
-
-@media (max-width: 400px) {
-  .arrow {
-    height: 44px;
-    width: 44px;
-  }
+  transform: rotate(180deg);
 }

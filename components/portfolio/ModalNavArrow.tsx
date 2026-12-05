@@ -4,8 +4,8 @@ import arrow from "@/public/icons/modal-arrow.svg";
 import styles from "./ModalNavArrow.module.css";
 
 type NavigationArrowProps = {
-  direction: "left" | "right"; // To specify the direction of the arrow
-  onClick: () => void; // The onClick handler to trigger the navigation
+  direction: "left" | "right";
+  onClick: () => void;
 };
 
 export default function ModalNavArrow({

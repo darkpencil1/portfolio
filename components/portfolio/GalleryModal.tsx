@@ -165,16 +165,18 @@ const GalleryModal: React.FC<ModalProps> = ({
         className={styles.modalControlsRow}
         data-cy="modal-controls"
       >
-        {/* Navigation Arrows */}
-        <div className={styles.modalArrow__container}>
-          {images.length > 1 && (
-            <>
-              <ModalNavArrow direction={"left"} onClick={handlePrevious} />
-              <ModalNavArrow direction={"right"} onClick={handleNext} />
-            </>
-          )}
+        {images.length > 1 && (
+          <>
+            <p className={styles.modalNavigationHint}>Swipe to navigate</p>
+            <div className={styles.modalArrowContainer}>
+              <ModalNavArrow direction="left" onClick={handlePrevious} />
+              <ModalNavArrow direction="right" onClick={handleNext} />
+            </div>
+          </>
+        )}
+        <div className={styles.modalCloseControl}>
+          <ModalCloseButton onClose={onClose} />
         </div>
-        <ModalCloseButton onClose={onClose} />
       </div>
     </div>
   );

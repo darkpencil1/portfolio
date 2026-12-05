@@ -1,5 +1,5 @@
 .modalBackdrop {
-  --modal-controls-height: 88px;
+  --modal-controls-height: 76px;
   --modal-image-margin: 24px;
   position: fixed;
   inset: 0;
@@ -38,20 +38,42 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(16px, 8vw, 50px);
   background-color: var(--color-white);
   border-top: 2px solid var(--color-primary);
   z-index: 1;
 }
 
-.modalArrow__container {
-  display: flex;
-  flex-direction: row;
+.modalNavigationHint {
+  display: none;
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.modalArrowContainer {
+  display: none;
+  align-items: center;
   gap: clamp(12px, 5vw, 30px);
 }
 
-.closeButton {
-  width: 70px;
-  height: 70px;
-  cursor: pointer;
+.modalCloseControl {
+  position: absolute;
+  right: 12px;
+  bottom: env(safe-area-inset-bottom);
+  height: var(--modal-controls-height);
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 1060px) {
+  .modalNavigationHint {
+    display: block;
+  }
+}
+
+@media (min-width: 1061px) {
+  .modalArrowContainer {
+    display: flex;
+  }
 }
