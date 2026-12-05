@@ -39,8 +39,8 @@ export const translations = {
         generic: "An error occured, please try again soon.",
         checkInputs: "Check the inputs:",
       },
-      successPopup: {
-        title: "Message succesfully sent!",
+      successMessage: {
+        title: "Message successfully sent!",
         body: "I'll get back to you soon.",
       },
     },
@@ -146,7 +146,7 @@ export const translations = {
         generic: "Tapahtui virhe, yritä hetken päästä uudelleen.",
         checkInputs: "Tarkista kentät:",
       },
-      successPopup: {
+      successMessage: {
         title: "Viesti lähetetty onnistuneesti!",
         body: "Vastaan sinulle pian.",
       },

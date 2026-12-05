@@ -4,6 +4,26 @@
   padding: 20px;
 }
 
+.successMessage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 440px;
+  max-width: 100%;
+  min-height: 460px;
+  padding: 20px;
+  text-align: center;
+}
+
+.successMessage h3 {
+  margin: 0 0 10px;
+}
+
+.successMessage p {
+  margin: 0;
+}
+
 .name {
   display: flex;
   flex-direction: row;
@@ -61,6 +81,10 @@
 @media (max-width: 500px) {
   .form {
     max-width: 400px;
+  }
+
+  .successMessage {
+    min-height: 420px;
   }
 
   .textArea {

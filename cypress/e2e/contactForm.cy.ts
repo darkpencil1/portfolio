@@ -33,22 +33,27 @@ describe("Contact Form", () => {
     cy.contains("button", "Submit").should("not.be.disabled");
   });
 
-  it("submits the form and shows a success popup", () => {
+  it("replaces the form with a temporary success message", () => {
     cy.intercept("POST", "/contact", {
       headers: {
         "content-type": "text/x-component",
       },
       statusCode: 200,
       //Server actions have a very unique body structure
-      body: `0:{"a":"$@1","f":"", "b":"development"}\n1:{ "success": "Message sent succesfully.", "error": null }\n`,
+      body: `0:{"a":"$@1","f":"","b":"development"}\n1:{"success":true,"error":false,"popupToggle":1}\n`,
     }).as("submitForm");
     cy.fillFields();
     cy.fillCaptcha();
+    cy.scrollTo("bottom");
+    cy.window().its("scrollY").should("be.gt", 0);
     cy.contains("button", "Submit").click(); // Submit the form
     cy.wait("@submitForm");
-    cy.getDataCy("popup").should("exist");
-    cy.wait(500);
-    //Check that popup disappears after a while
+    cy.window().its("scrollY").should("eq", 0);
+    cy.getDataCy("contact-success").should("be.visible");
+    cy.get("form").should("not.exist");
     cy.getDataCy("popup").should("not.exist");
+    cy.wait(4200);
+    cy.getDataCy("contact-success").should("not.exist");
+    cy.get("form").should("exist");
   });
 });
