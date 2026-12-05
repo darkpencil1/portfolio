@@ -21,7 +21,7 @@
   object-fit: contain;
   opacity: 0;
   transition:
-    opacity 0.2s ease-in,
+    opacity 0.12s ease-in,
     transform 0.2s ease-out;
 }
 

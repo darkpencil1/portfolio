@@ -38,11 +38,11 @@ const imageVariants: Variants = {
   center: {
     x: 0,
     opacity: 1,
-    transition: { duration: 0.35, ease: "easeInOut" },
+    transition: { duration: 0.34, ease: "easeOut" },
   },
   exit: (direction: number) => ({
     x: direction > 0 ? "-100%" : "100%",
-    transition: { duration: 0.35, ease: "easeInOut" },
+    transition: { duration: 0.34, ease: "easeOut" },
   }),
 };
 
