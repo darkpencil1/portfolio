@@ -138,6 +138,41 @@ describe("Gallery Component", () => {
       .should("have.attr", "data-cy", `modal-image-1`);
   });
 
+  it("tracks the image while swiping to navigate", () => {
+    cy.getDataCy("gallery-grid").children().first().click();
+
+    cy.getDataCy("modal-image").then(($frame) => {
+      const frame = $frame[0];
+      const sendPointer = (
+        type: string,
+        clientX: number,
+        clientY: number,
+      ) => {
+        frame.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            pointerId: 1,
+            pointerType: "touch",
+            clientX,
+            clientY,
+          }),
+        );
+      };
+
+      cy.then(() => sendPointer("pointerdown", 300, 200));
+      cy.then(() => sendPointer("pointermove", 220, 200));
+      cy.getDataCy("modal-image-1")
+        .should("have.css", "transform")
+        .and("match", /^matrix\(1, 0, 0, 1, -80, 0\)$/);
+
+      cy.then(() => {
+        sendPointer("pointermove", 100, 200);
+        sendPointer("pointerup", 100, 200);
+      });
+      cy.getDataCy("modal-image-2").should("exist");
+    });
+  });
+
   it("zooms the modal image with a two-finger pinch", () => {
     cy.getDataCy("gallery-grid").children().first().click();
 

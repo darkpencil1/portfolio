@@ -55,6 +55,8 @@ export default function ModalImage({
   const [isLoaded, setIsLoaded] = useState(false);
   const [scale, setScale] = useState(1);
   const [offset, setOffset] = useState<ImageOffset>({ x: 0, y: 0 });
+  const [swipeOffsetX, setSwipeOffsetX] = useState(0);
+  const [isPointerActive, setIsPointerActive] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, Point>());
   const gesture = useRef<Gesture | null>(null);
@@ -88,6 +90,7 @@ export default function ModalImage({
       return;
     }
 
+    setIsPointerActive(true);
     const point = { x: event.clientX, y: event.clientY };
     pointers.current.set(event.pointerId, point);
 
@@ -103,6 +106,7 @@ export default function ModalImage({
         moved: false,
       };
     } else if (pointers.current.size === 2) {
+      setSwipeOffsetX(0);
       const [first, second] = Array.from(pointers.current.values());
       const center = {
         x: (first.x + second.x) / 2,
@@ -166,6 +170,8 @@ export default function ModalImage({
         x: activeGesture.startOffset.x + deltaX,
         y: activeGesture.startOffset.y + deltaY,
       });
+    } else if (!activeGesture.pinched) {
+      setSwipeOffsetX(deltaX);
     }
     if (Math.hypot(deltaX, deltaY) > 10) {
       activeGesture.moved = true;
@@ -181,6 +187,7 @@ export default function ModalImage({
 
     if (pointers.current.size === 1) {
       const remainingPoint = Array.from(pointers.current.values())[0];
+      setSwipeOffsetX(0);
       gesture.current = {
         start: remainingPoint,
         startScale: scaleRef.current,
@@ -204,11 +211,17 @@ export default function ModalImage({
         Math.abs(deltaX) > Math.abs(deltaY)
       ) {
         onDragNavigate(deltaX > 0 ? -1 : 1);
+      } else {
+        setSwipeOffsetX(0);
       }
     }
 
     if (pointers.current.size === 0) {
       gesture.current = null;
+      setIsPointerActive(false);
+      if (cancelled) {
+        setSwipeOffsetX(0);
+      }
     }
   };
 
@@ -237,9 +250,9 @@ export default function ModalImage({
         aria-hidden="true"
       />
       <Image
-        className={`${styles.modalImage} ${isLoaded ? styles.modalImageLoaded : ""}`}
+        className={`${styles.modalImage} ${isLoaded ? styles.modalImageLoaded : ""} ${isPointerActive ? styles.modalImageDragging : ""}`}
         style={{
-          transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+          transform: `translate3d(${offset.x + swipeOffsetX}px, ${offset.y}px, 0) scale(${scale})`,
         }}
         src={currentImage}
         width={currentImage.width}
