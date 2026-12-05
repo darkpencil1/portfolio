@@ -137,4 +137,36 @@ describe("Gallery Component", () => {
       .find("img")
       .should("have.attr", "data-cy", `modal-image-1`);
   });
+
+  it("zooms the modal image with a two-finger pinch", () => {
+    cy.getDataCy("gallery-grid").children().first().click();
+
+    cy.getDataCy("modal-image").then(($frame) => {
+      const frame = $frame[0];
+      const sendPointer = (
+        type: string,
+        pointerId: number,
+        clientX: number,
+        clientY: number,
+      ) => {
+        frame.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            pointerId,
+            pointerType: "touch",
+            clientX,
+            clientY,
+          }),
+        );
+      };
+
+      sendPointer("pointerdown", 1, 100, 100);
+      sendPointer("pointerdown", 2, 200, 100);
+      sendPointer("pointermove", 2, 300, 100);
+
+      cy.getDataCy("modal-image-1")
+        .should("have.css", "transform")
+        .and("match", /^matrix\(2, 0, 0, 2,/);
+    });
+  });
 });

@@ -5,7 +5,23 @@ import { StaticImageData } from "next/image";
 import Image from "next/image";
 import styles from "./ModalImage.module.css";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+
+type Point = { x: number; y: number };
+type ImageOffset = { x: number; y: number };
+
+type Gesture = {
+  start: Point;
+  startScale: number;
+  startOffset: ImageOffset;
+  startDistance: number;
+  startCenter: Point;
+  isPinching: boolean;
+  pinched: boolean;
+  moved: boolean;
+};
+
+const MAX_ZOOM = 4;
 
 type ModalImageProps = {
   currentImage: StaticImageData;
@@ -37,26 +53,178 @@ export default function ModalImage({
   onDragNavigate,
 }: ModalImageProps) {
   const [isLoaded, setIsLoaded] = useState(false);
+  const [scale, setScale] = useState(1);
+  const [offset, setOffset] = useState<ImageOffset>({ x: 0, y: 0 });
+  const frameRef = useRef<HTMLDivElement>(null);
+  const pointers = useRef(new Map<number, Point>());
+  const gesture = useRef<Gesture | null>(null);
+  const scaleRef = useRef(1);
+  const offsetRef = useRef<ImageOffset>({ x: 0, y: 0 });
+
+  const updateTransform = (nextScale: number, nextOffset: ImageOffset) => {
+    const boundedScale = Math.min(MAX_ZOOM, Math.max(1, nextScale));
+    if (boundedScale === 1) {
+      nextOffset = { x: 0, y: 0 };
+    } else {
+      const frame = frameRef.current;
+      if (frame) {
+        const maxX = (frame.clientWidth * (boundedScale - 1)) / 2;
+        const maxY = (frame.clientHeight * (boundedScale - 1)) / 2;
+        nextOffset = {
+          x: Math.max(-maxX, Math.min(maxX, nextOffset.x)),
+          y: Math.max(-maxY, Math.min(maxY, nextOffset.y)),
+        };
+      }
+    }
+
+    scaleRef.current = boundedScale;
+    offsetRef.current = nextOffset;
+    setScale(boundedScale);
+    setOffset(nextOffset);
+  };
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    const point = { x: event.clientX, y: event.clientY };
+    pointers.current.set(event.pointerId, point);
+
+    if (pointers.current.size === 1) {
+      gesture.current = {
+        start: point,
+        startScale: scaleRef.current,
+        startOffset: offsetRef.current,
+        startDistance: 0,
+        startCenter: point,
+        isPinching: false,
+        pinched: false,
+        moved: false,
+      };
+    } else if (pointers.current.size === 2) {
+      const [first, second] = Array.from(pointers.current.values());
+      const center = {
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2,
+      };
+      const activeGesture = gesture.current;
+      gesture.current = {
+        start: center,
+        startScale: scaleRef.current,
+        startOffset: offsetRef.current,
+        startDistance: Math.hypot(first.x - second.x, first.y - second.y),
+        startCenter: center,
+        isPinching: true,
+        pinched: true,
+        moved: activeGesture?.moved ?? false,
+      };
+    }
+  };
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointers.current.has(event.pointerId)) {
+      return;
+    }
+
+    pointers.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    });
+
+    const activeGesture = gesture.current;
+    if (!activeGesture) {
+      return;
+    }
+
+    if (
+      pointers.current.size >= 2 &&
+      activeGesture.isPinching &&
+      activeGesture.startDistance > 0
+    ) {
+      const [first, second] = Array.from(pointers.current.values());
+      const distance = Math.hypot(first.x - second.x, first.y - second.y);
+      const center = {
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2,
+      };
+      updateTransform(
+        activeGesture.startScale * (distance / activeGesture.startDistance),
+        {
+          x: activeGesture.startOffset.x + center.x - activeGesture.startCenter.x,
+          y: activeGesture.startOffset.y + center.y - activeGesture.startCenter.y,
+        },
+      );
+      activeGesture.moved = true;
+      return;
+    }
+
+    const deltaX = event.clientX - activeGesture.start.x;
+    const deltaY = event.clientY - activeGesture.start.y;
+    if (scaleRef.current > 1) {
+      updateTransform(activeGesture.startScale, {
+        x: activeGesture.startOffset.x + deltaX,
+        y: activeGesture.startOffset.y + deltaY,
+      });
+    }
+    if (Math.hypot(deltaX, deltaY) > 10) {
+      activeGesture.moved = true;
+    }
+  };
+
+  const finishPointer = (
+    event: React.PointerEvent<HTMLDivElement>,
+    cancelled = false,
+  ) => {
+    pointers.current.delete(event.pointerId);
+    const activeGesture = gesture.current;
+
+    if (pointers.current.size === 1) {
+      const remainingPoint = Array.from(pointers.current.values())[0];
+      gesture.current = {
+        start: remainingPoint,
+        startScale: scaleRef.current,
+        startOffset: offsetRef.current,
+        startDistance: 0,
+        startCenter: remainingPoint,
+        isPinching: false,
+        pinched: activeGesture?.pinched ?? false,
+        moved: true,
+      };
+      return;
+    }
+
+    if (pointers.current.size === 0 && activeGesture && !cancelled) {
+      const deltaX = event.clientX - activeGesture.start.x;
+      const deltaY = event.clientY - activeGesture.start.y;
+      if (
+        scaleRef.current === 1 &&
+        !activeGesture.pinched &&
+        Math.abs(deltaX) > 150 &&
+        Math.abs(deltaX) > Math.abs(deltaY)
+      ) {
+        onDragNavigate(deltaX > 0 ? -1 : 1);
+      }
+    }
+
+    if (pointers.current.size === 0) {
+      gesture.current = null;
+    }
+  };
 
   return (
     <motion.div
+      ref={frameRef}
       className={styles.imageFrame}
       custom={direction}
       variants={imageVariants}
       initial="enter"
       animate="center"
       exit="exit"
-      drag="x"
-      dragConstraints={{ left: 0, right: 0 }}
-      dragElastic={0.8}
-      dragMomentum={false}
-      onDragEnd={(_, info) => {
-        if (info.offset.x > 150) {
-          onDragNavigate(-1);
-        } else if (info.offset.x < -150) {
-          onDragNavigate(1);
-        }
-      }}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={(event) => finishPointer(event)}
+      onPointerCancel={(event) => finishPointer(event, true)}
       data-cy="modal-image"
     >
       <span
@@ -70,6 +238,9 @@ export default function ModalImage({
       />
       <Image
         className={`${styles.modalImage} ${isLoaded ? styles.modalImageLoaded : ""}`}
+        style={{
+          transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`,
+        }}
         src={currentImage}
         width={currentImage.width}
         height={currentImage.height}
